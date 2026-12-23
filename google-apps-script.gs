@@ -1,24 +1,19 @@
 /**
- * VPProperty (IQI ACE VP Group) — Database Rekod Pertanyaan di Google Drive (Google Sheets / Excel)
+ * VPProperty (IQI ACE VP Group) — Database Rekod Pertanyaan di Google Drive + Notifikasi E-mel
  *
- * NOTA PENTING JIKA FAIL ASAL ANDA ADALAH .XLSX DI GOOGLE DRIVE:
- * - Buka fail Excel tersebut di Google Drive -> klik menu File -> "Save as Google Sheets".
- * - Gunakan fail Google Sheets itu sebagai database aktif (boleh muat turun semula ke .xlsx bila-bila masa).
- *
- * CARA PASANG (2 MINIT):
- * 1. Buka fail Google Sheets database anda di Google Drive (atau cipta baharu di https://sheets.new).
- * 2. Klik menu: Extensions -> Apps Script.
- * 3. Padam semua kod asal, tampal kod ini, dan klik Save (ikon disket / Ctrl+S).
- * 4. Klik Deploy -> New deployment -> pilih Type: "Web app":
- *    - Description: VPProperty Leads Database
- *    - Execute as: Me
- *    - Who has access: Anyone
- * 5. Klik Deploy -> Authorize access (pilih akaun Google anda -> Advanced -> Go to ... -> Allow).
- * 6. Salin Web App URL (https://script.google.com/macros/s/.../exec) dan masukkan ke atribut
- *    data-sheet-webhook="..." pada <form id="contact-form"> di index.html.
+ * CARA KEMASKINI (KEKALKAN WEB APP URL YANG SAMA):
+ * 1. Buka Apps Script anda, padam kod lama, tampal keseluruhan kod ini, dan klik Save (Ctrl+S).
+ * 2. Pilih fungsi "testEmailNotification" di bar atas editor -> klik "Run":
+ *    - Benarkan akses baharu (Authorize -> Advanced -> Go to ... (unsafe) -> Allow) supaya Google
+ *      membenarkan penghantaran e-mel.
+ *    - Semak peti masuk drnik.iqi@gmail.com untuk sahkan e-mel ujian masuk.
+ * 3. Klik Deploy -> Manage deployments -> klik ikon pensel (Edit) di penjuru kanan atas:
+ *    - Version: pilih "New version"
+ *    - Klik "Deploy" (Web App URL kekal sama — tidak perlu ubah index.html!).
  */
 
 var SHEET_NAME = 'Database_Leads';
+var NOTIFY_EMAIL = 'drnik.iqi@gmail.com';
 
 function getOrCreateLeadSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -59,6 +54,105 @@ function getOrCreateLeadSheet() {
   return sheet;
 }
 
+function escapeHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatWaNumber(phone) {
+  var digits = String(phone || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.indexOf('0') === 0) {
+    return '6' + digits;
+  }
+  return digits;
+}
+
+function sendEmailNotification(recordId, timestamp, data, sheetUrl) {
+  if (!NOTIFY_EMAIL) return;
+
+  var nama = data.nama || '-';
+  var telefon = data.telefon || '-';
+  var lokasi = data.lokasi || '-';
+  var urusan = data.urusan || '-';
+  var butiran = data.butiran || '-';
+  var sumber = data.sumber || 'https://vpproperty.github.io/';
+  var waDigits = formatWaNumber(telefon);
+  var waReplyUrl = waDigits ? 'https://wa.me/' + waDigits : '';
+
+  var subject = '[VPProperty Lead Baru • ' + recordId + '] ' + nama + ' — ' + urusan;
+
+  var plainBody = [
+    'Assalamualaikum Dr. Nik Mohd Izual,',
+    '',
+    'Satu pertanyaan baharu telah diterima daripada laman web VPProperty:',
+    '',
+    'ID Rekod : ' + recordId,
+    'Tarikh   : ' + timestamp,
+    'Nama     : ' + nama,
+    'Telefon  : ' + telefon,
+    'Lokasi   : ' + lokasi,
+    'Urusan   : ' + urusan,
+    'Butiran  : ' + butiran,
+    'Sumber   : ' + sumber,
+    '',
+    waReplyUrl ? 'Balas WhatsApp: ' + waReplyUrl : '',
+    sheetUrl ? 'Buka Database Google Sheets: ' + sheetUrl : ''
+  ].filter(Boolean).join('\n');
+
+  var waButtonHtml = waReplyUrl
+    ? '<a href="' + waReplyUrl + '" style="display:inline-block;padding:11px 20px;background:#0e1f2f;color:#ffffff;text-decoration:none;border-radius:999px;font-weight:600;font-size:14px;margin-right:10px;">Balas di WhatsApp</a>'
+    : '';
+  var sheetButtonHtml = sheetUrl
+    ? '<a href="' + sheetUrl + '" style="display:inline-block;padding:11px 20px;background:#b88a44;color:#ffffff;text-decoration:none;border-radius:999px;font-weight:600;font-size:14px;">Buka Database Excel/Sheets</a>'
+    : '';
+
+  var htmlBody =
+    '<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e4ded3;border-radius:14px;overflow:hidden;background:#ffffff;">' +
+      '<div style="background:#0e1f2f;color:#ffffff;padding:22px 26px;border-bottom:3px solid #b88a44;">' +
+        '<div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#d7b273;font-weight:700;">VPProperty &bull; IQI ACE VP Group</div>' +
+        '<h2 style="margin:6px 0 0;font-size:20px;font-weight:700;">Notifikasi Pertanyaan Baharu (' + escapeHtml(recordId) + ')</h2>' +
+      '</div>' +
+      '<div style="padding:24px 26px;color:#18232d;font-size:14px;line-height:1.6;">' +
+        '<table style="width:100%;border-collapse:collapse;">' +
+          '<tr><td style="padding:8px 0;color:#52616f;width:160px;font-weight:600;">Tarikh &amp; Masa</td><td style="padding:8px 0;">' + escapeHtml(timestamp) + '</td></tr>' +
+          '<tr><td style="padding:8px 0;color:#52616f;font-weight:600;">Nama Penuh</td><td style="padding:8px 0;font-weight:700;">' + escapeHtml(nama) + '</td></tr>' +
+          '<tr><td style="padding:8px 0;color:#52616f;font-weight:600;">No. WhatsApp / Tel</td><td style="padding:8px 0;font-weight:700;">' + escapeHtml(telefon) + '</td></tr>' +
+          '<tr><td style="padding:8px 0;color:#52616f;font-weight:600;">Lokasi / Negeri</td><td style="padding:8px 0;">' + escapeHtml(lokasi) + '</td></tr>' +
+          '<tr><td style="padding:8px 0;color:#52616f;font-weight:600;">Jenis Urusan</td><td style="padding:8px 0;color:#825b21;font-weight:700;">' + escapeHtml(urusan) + '</td></tr>' +
+          '<tr><td style="padding:8px 0;color:#52616f;font-weight:600;vertical-align:top;">Butiran Pertanyaan</td><td style="padding:8px 0;white-space:pre-line;">' + escapeHtml(butiran) + '</td></tr>' +
+        '</table>' +
+        '<div style="margin-top:22px;padding-top:18px;border-top:1px solid #e4ded3;">' +
+          waButtonHtml + sheetButtonHtml +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody,
+    name: 'VPProperty Website Notification'
+  });
+}
+
+function testEmailNotification() {
+  var ssUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  var now = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'dd/MM/yyyy HH:mm:ss');
+  sendEmailNotification('VP-TEST', now, {
+    nama: 'Ujian Sistem VPProperty',
+    telefon: '010-771 5714',
+    lokasi: 'Kuantan, Pahang',
+    urusan: 'Semak harga pasaran / Jual rumah & tanah',
+    butiran: 'Ini adalah e-mel ujian untuk mengesahkan notifikasi automatik VPProperty berfungsi dengan baik.',
+    sumber: 'https://vpproperty.github.io/'
+  }, ssUrl);
+}
+
 function doGet() {
   return ContentService
     .createTextOutput(JSON.stringify({ status: 'ok', service: 'VPProperty Lead Database Active' }))
@@ -94,6 +188,14 @@ function doPost(e) {
       '',
       data.sumber || ''
     ]);
+
+    try {
+      var ssUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+      sendEmailNotification(recordId, timestamp, data, ssUrl);
+    } catch (mailErr) {
+      // Jangan gagalkan simpanan rekod jika e-mel menghadapi ralat sementara
+      Logger.log('Ralat notifikasi e-mel: ' + mailErr);
+    }
 
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'ok', id: recordId }))
