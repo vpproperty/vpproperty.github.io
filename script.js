@@ -110,9 +110,40 @@
     });
   }
 
-  // 7. Borang Hubungi -> menjana mesej WhatsApp tanpa perlukan backend
+  // 7. Borang Hubungi -> simpan ke Google Sheets / Excel webhook & buka WhatsApp serentak
   var contactForm = document.getElementById('contact-form');
   var formStatus = document.getElementById('form-status');
+
+  function sendLeadToSpreadsheet(webhookUrl, payload) {
+    if (!webhookUrl) return;
+
+    var isGoogleAppsScript = webhookUrl.indexOf('script.google.com') !== -1;
+
+    try {
+      if (isGoogleAppsScript) {
+        var formBody = new URLSearchParams();
+        Object.keys(payload).forEach(function (key) {
+          formBody.append(key, payload[key]);
+        });
+
+        fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          body: formBody
+        }).catch(function () {});
+      } else {
+        fetch(webhookUrl, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      }
+    } catch (_) {
+      // Abaikan ralat rangkaian agar pautan WhatsApp tetap dibuka
+    }
+  }
 
   if (contactForm && formStatus) {
     contactForm.addEventListener('submit', function (event) {
@@ -132,6 +163,21 @@
 
       formStatus.classList.remove('error');
 
+      // 1) Hantar data serentak ke Google Sheets / Excel Online (jika webhook dikonfigurasi)
+      var webhookUrl = (contactForm.getAttribute('data-sheet-webhook') || '').trim();
+      if (webhookUrl) {
+        sendLeadToSpreadsheet(webhookUrl, {
+          tarikh: new Date().toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' }),
+          nama: nama,
+          telefon: telefon,
+          lokasi: lokasi || '-',
+          urusan: topik,
+          butiran: mesej,
+          sumber: window.location.href
+        });
+      }
+
+      // 2) Buka WhatsApp serentak dalam klik yang sama (elak disekat popup blocker)
       var phoneNumber = (contactForm.getAttribute('data-whatsapp') || '60107715714').replace(/\D/g, '') || '60107715714';
       var textLines = [
         'Assalamualaikum & Salam Sejahtera Dr. Nik Mohd Izual (VPProperty — IQI ACE VP Group),',
@@ -144,7 +190,9 @@
       ].filter(Boolean);
 
       var waUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(textLines.join('\n'));
-      formStatus.textContent = 'Terima kasih! Membuka WhatsApp dengan maklumat pertanyaan anda...';
+      formStatus.textContent = webhookUrl
+        ? 'Terima kasih! Rekod pertanyaan disimpan & membuka WhatsApp...'
+        : 'Terima kasih! Membuka WhatsApp dengan maklumat pertanyaan anda...';
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       contactForm.reset();
     });
