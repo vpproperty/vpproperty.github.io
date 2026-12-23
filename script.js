@@ -263,9 +263,9 @@ function initServiceShortcuts() {
 }
 
 function selectConsultationTopic(topicValue, prefillNotes = "") {
-  const radio = document.querySelector(`input[name="topic"][value="${topicValue}"]`);
-  if (radio) {
-    radio.checked = true;
+  const topicSelect = document.getElementById("inquiryTopic");
+  if (topicSelect) {
+    topicSelect.value = topicValue;
   }
 
   const notesEl = document.getElementById("clientNotes");
@@ -296,18 +296,21 @@ const TOPIC_LABELS = {
 
 function initConsultationForm() {
   const form = document.getElementById("consultationForm");
-  const copyBtn = document.getElementById("copyInquiryBtn");
   const feedbackEl = document.getElementById("formFeedback");
   if (!form || !feedbackEl) return;
 
   const buildMessage = () => {
-    const selectedTopic = form.querySelector('input[name="topic"]:checked')?.value || "jual-semak";
+    const topicSelect = document.getElementById("inquiryTopic");
+    const selectedTopic = topicSelect ? topicSelect.value : "jual-semak";
     const name = document.getElementById("clientName").value.trim();
+    const phone = document.getElementById("clientPhone").value.trim();
     const location = document.getElementById("clientLocation").value.trim();
     const notes = document.getElementById("clientNotes").value.trim();
 
-    if (!name || !location) {
-      return { error: "Sila isi Nama Penuh dan Negeri / Kawasan anda terlebih dahulu." };
+    if (!name || !phone || !notes) {
+      return {
+        error: "Sila lengkapkan Nama Penuh, No. WhatsApp / Telefon, dan Butiran Pertanyaan anda."
+      };
     }
 
     const topicText = TOPIC_LABELS[selectedTopic] || selectedTopic;
@@ -315,15 +318,20 @@ function initConsultationForm() {
       "Assalamualaikum & Salam Sejahtera VPProperty (IQI ACE VP Group),",
       "",
       `Nama: ${name}`,
-      `Kawasan / Negeri: ${location}`,
-      `Keperluan: ${topicText}`
+      `No. WhatsApp / Telefon: ${phone}`
     ];
 
-    if (notes) {
-      lines.push(`Catatan: ${notes}`);
+    if (location) {
+      lines.push(`Lokasi Hartanah / Negeri: ${location}`);
     }
 
-    lines.push("", "Mohon maklum balas daripada pasukan Dr. Nik Mohd Izual. Terima kasih.");
+    lines.push(
+      `Jenis Urusan: ${topicText}`,
+      `Butiran Pertanyaan: ${notes}`,
+      "",
+      "Mohon maklum balas daripada pasukan Dr. Nik Mohd Izual. Terima kasih."
+    );
+
     return { text: lines.join("\n") };
   };
 
@@ -333,23 +341,7 @@ function initConsultationForm() {
     feedbackEl.innerHTML = htmlMessage;
   };
 
-  const copyToClipboard = async (text) => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  };
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     const result = buildMessage();
     if (result.error) {
@@ -359,35 +351,11 @@ function initConsultationForm() {
 
     const encoded = encodeURIComponent(result.text);
     const cleanPhone = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
+    const waUrl = cleanPhone
+      ? `https://wa.me/${cleanPhone}?text=${encoded}`
+      : `https://wa.me/?text=${encoded}`;
 
-    if (cleanPhone) {
-      window.open(`https://wa.me/${cleanPhone}?text=${encoded}`, "_blank", "noopener,noreferrer");
-      showFeedback("Mesej pertanyaan anda telah dibuka di WhatsApp.");
-    } else {
-      try {
-        await copyToClipboard(result.text);
-      } catch (_) {
-        // Ignore clipboard errors in restricted contexts
-      }
-      showFeedback(
-        `Teks pertanyaan anda telah disediakan dan disalin ke papan keratan. Anda boleh terus berkongsi melalui <a href="https://wa.me/?text=${encoded}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">WhatsApp</a> atau layari portal rasmi <a href="${SITE_CONFIG.portalUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">vpproperty.co</a>.`
-      );
-    }
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+    showFeedback("Mesej pertanyaan anda telah dibuka di WhatsApp.");
   });
-
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const result = buildMessage();
-      if (result.error) {
-        showFeedback(result.error, true);
-        return;
-      }
-      try {
-        await copyToClipboard(result.text);
-        showFeedback("Teks pertanyaan berjaya disalin! Anda boleh tampal terus di WhatsApp atau DM TikTok @vpproperty.");
-      } catch (_) {
-        showFeedback("Tidak dapat menyalin secara automatik. Sila gunakan butang WhatsApp di sebelah.", true);
-      }
-    });
-  }
 }
