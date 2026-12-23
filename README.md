@@ -9,10 +9,10 @@ Laman web profil rasmi statis (HTML, CSS & JavaScript tulen) untuk **VPProperty 
 - `assets/favicon.svg` — Ikon tab pelayar rasmi monogram `VP`.
 - `assets/images/hero-property.svg` & `assets/images/about-property.svg` — Ilustrasi seni bina hartanah beresolusi tinggi (boleh diganti dengan gambar sebenar pada bila-bila masa).
 
-## Kemaskini Pantas (Sebelum Penerbitan)
-1. **Nombor WhatsApp Rasmi:** Buka `script.js` dan masukkan nombor WhatsApp di dalam `SITE_CONFIG.whatsappNumber` (contoh: `"60123456789"`).
-2. **Alamat Penuh Pejabat IQI Kuantan:** Kemaskini baris alamat di `index.html` (bahagian `#liputan`, `#hubungi`, footer, dan skrip `JSON-LD`).
-3. **Gambar Sebenar (Pilihan):** Anda boleh menggantikan `assets/images/hero-property.svg` dan `assets/images/about-property.svg` dengan foto sebenar berformat `.jpg`/`.webp`.
+## Maklumat Hubungan Dikonfigurasi
+- **WhatsApp Rasmi:** `+60107715714` (dikonfigurasi di `script.js` dan pautan terus di `index.html`).
+- **Alamat Pejabat:** Pejabat IQI Realty Sdn Bhd, Kuantan, Pahang.
+- **Gambar Sebenar (Pilihan):** Anda boleh menggantikan `assets/images/hero-property.svg` dan `assets/images/about-property.svg` dengan foto sebenar berformat `.jpg`/`.webp`.
 
 ## Penerbitan di GitHub Pages
 Repositori ini (`vpproperty.github.io`) sedia untuk GitHub Pages secara terus tanpa sebarang proses *build*:

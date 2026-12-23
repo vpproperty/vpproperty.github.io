@@ -1501,6 +1501,44 @@ a.channel-card:hover {
 }
 
 /* ==========================================================================
+   Floating WhatsApp Button
+   ========================================================================== */
+.wa-float {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.2rem;
+  border-radius: 999px;
+  background: var(--bg-dark);
+  color: var(--gold-light);
+  border: 1px solid rgba(200, 162, 83, 0.55);
+  font-weight: 600;
+  font-size: 0.88rem;
+  box-shadow: 0 12px 32px rgba(11, 19, 32, 0.34);
+  transition: transform var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.wa-float:hover {
+  transform: translateY(-3px);
+  background: var(--gold);
+  color: var(--bg-dark);
+  box-shadow: 0 16px 36px rgba(200, 162, 83, 0.42);
+}
+
+@media (max-width: 520px) {
+  .wa-float {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* ==========================================================================
    Scroll Reveal Animations
    ========================================================================== */
 .reveal {

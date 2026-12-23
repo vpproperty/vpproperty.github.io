@@ -8,7 +8,7 @@
  * Jika dibiarkan kosong, borang akan menyalin teks pertanyaan dan membuka pilihan perkongsian WhatsApp.
  */
 const SITE_CONFIG = {
-  whatsappNumber: "",
+  whatsappNumber: "60107715714",
   portalUrl: "https://vpproperty.co",
   tiktokUrl: "https://www.tiktok.com/@vpproperty"
 };
