@@ -244,7 +244,7 @@ function initLoanCalculator() {
         currentLoanType === "lppsa" ? "Pinjaman LPPSA (Kerajaan)" : "Pinjaman Bank";
       const summary = `Saya ingin semak kelayakan ${loanLabel} untuk hartanah berharga ${priceDisplay.textContent} (margin ${marginInput.value}%, tempoh ${tenureInput.value} tahun, anggaran ansuran ${monthlyEl.textContent}/bln).`;
 
-      selectConsultationTopic("beli-rumah", summary);
+      selectConsultationTopic("semak-pinjaman", summary);
     });
   }
 
@@ -291,7 +291,8 @@ const TOPIC_LABELS = {
   "jual-semak": "Semak harga pasaran / Jual rumah & tanah",
   "beli-rumah": "Beli rumah (Subsale / Projek Baharu)",
   sewaan: "Urusan sewaan kediaman & komersial",
-  "kerjaya-ren": "Sertai kerjaya Perunding Hartanah (IQI ACE VP Group)"
+  "kerjaya-ren": "Sertai kerjaya Perunding Hartanah (IQI ACE VP Group)",
+  "semak-pinjaman": "Semakan kelayakan pinjaman (Bank & LPPSA)"
 };
 
 function initConsultationForm() {

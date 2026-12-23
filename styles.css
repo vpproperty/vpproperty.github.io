@@ -1311,13 +1311,19 @@ a.channel-row:hover strong {
 .form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 0.85rem 1rem;
+  padding: 0.92rem 1.1rem;
   border-radius: 10px;
-  border: 1px solid rgba(20, 28, 43, 0.12);
+  border: 1px solid rgba(20, 28, 43, 0.14);
   background: #F7F6F2;
   color: var(--ink);
-  font-size: 0.94rem;
+  font-size: 1rem;
+  line-height: 1.5;
   transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input,
+.form-group select {
+  min-height: 54px;
 }
 
 .form-group input::placeholder,
@@ -1327,7 +1333,7 @@ a.channel-row:hover strong {
 
 .form-group textarea {
   resize: vertical;
-  min-height: 112px;
+  min-height: 120px;
 }
 
 .select-wrap {
@@ -1337,12 +1343,12 @@ a.channel-row:hover strong {
 .select-wrap::after {
   content: "";
   position: absolute;
-  right: 1.05rem;
+  right: 1.15rem;
   top: 50%;
-  width: 8px;
-  height: 8px;
-  border-right: 1.8px solid var(--ink);
-  border-bottom: 1.8px solid var(--ink);
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   transform: translateY(-68%) rotate(45deg);
   pointer-events: none;
 }
@@ -1350,8 +1356,19 @@ a.channel-row:hover strong {
 .form-group select {
   -webkit-appearance: none;
   appearance: none;
-  padding-right: 2.6rem;
+  padding: 0.95rem 2.85rem 0.95rem 1.15rem;
+  font-size: 1.03rem;
+  font-weight: 500;
+  background-color: var(--bg-white);
+  border: 1.5px solid rgba(20, 28, 43, 0.22);
   cursor: pointer;
+}
+
+.form-group select option {
+  font-size: 1.03rem;
+  padding: 0.75rem 1rem;
+  background-color: #FFFFFF;
+  color: var(--ink);
 }
 
 .form-group input:focus,
@@ -1359,8 +1376,8 @@ a.channel-row:hover strong {
 .form-group textarea:focus {
   outline: none;
   background: var(--bg-white);
-  border-color: var(--gold-dark);
-  box-shadow: 0 0 0 3px rgba(200, 162, 83, 0.18);
+  border-color: var(--bg-dark);
+  box-shadow: 0 0 0 3px rgba(11, 19, 32, 0.1);
 }
 
 .form-submit-btn {
