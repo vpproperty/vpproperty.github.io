@@ -1,158 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
   <defs>
-    <linearGradient id="skyGrad" x1="800" y1="0" x2="800" y2="900" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#070D17"/>
-      <stop offset="48%" stop-color="#101D33"/>
-      <stop offset="76%" stop-color="#1C2E4A"/>
-      <stop offset="100%" stop-color="#0B1320"/>
+    <linearGradient id="bgLuxury" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070D18"/>
+      <stop offset="52%" stop-color="#0E1A2E"/>
+      <stop offset="100%" stop-color="#09111E"/>
     </linearGradient>
-    <radialGradient id="sunsetGlow" cx="1220" cy="430" r="560" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C8A253" stop-opacity="0.34"/>
-      <stop offset="45%" stop-color="#C8A253" stop-opacity="0.1"/>
+    <radialGradient id="amberBeam" cx="1240" cy="240" r="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8A253" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#C8A253" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#0B1320" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="warmWindow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFE6AE"/>
-      <stop offset="55%" stop-color="#D7A74E"/>
-      <stop offset="100%" stop-color="#7B5620"/>
-    </linearGradient>
-    <linearGradient id="warmWindowSoft" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F7DDA2" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#9A7132" stop-opacity="0.55"/>
-    </linearGradient>
-    <linearGradient id="poolGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#13243C"/>
-      <stop offset="100%" stop-color="#070D17"/>
-    </linearGradient>
-    <linearGradient id="slabGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#223149"/>
-      <stop offset="50%" stop-color="#334663"/>
-      <stop offset="100%" stop-color="#1A273B"/>
-    </linearGradient>
-    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#C8A253" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#E2C47B" stop-opacity="0.85"/>
+    <radialGradient id="coolGlow" cx="260" cy="740" r="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A63" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0B1320" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldHairline" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C880" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#C8A253" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#C8A253" stop-opacity="0"/>
     </linearGradient>
-    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="18"/>
-    </filter>
+    <linearGradient id="pillarFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8A253" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#C8A253" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
-  <!-- Twilight Sky & Golden Hour Atmospheric Glow -->
-  <rect width="1600" height="900" fill="url(#skyGrad)"/>
-  <rect width="1600" height="900" fill="url(#sunsetGlow)"/>
+  <rect width="1600" height="900" fill="url(#bgLuxury)"/>
+  <rect width="1600" height="900" fill="url(#amberBeam)"/>
+  <rect width="1600" height="900" fill="url(#coolGlow)"/>
 
-  <!-- Subtle Architectural Blueprint Grid -->
-  <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+  <!-- Ultra-refined architectural perspective hairlines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1">
     <line x1="0" y1="180" x2="1600" y2="180"/>
     <line x1="0" y1="360" x2="1600" y2="360"/>
     <line x1="0" y1="540" x2="1600" y2="540"/>
     <line x1="0" y1="720" x2="1600" y2="720"/>
-    <line x1="320" y1="0" x2="320" y2="900"/>
-    <line x1="640" y1="0" x2="640" y2="900"/>
-    <line x1="960" y1="0" x2="960" y2="900"/>
-    <line x1="1280" y1="0" x2="1280" y2="900"/>
+    <line x1="260" y1="0" x2="260" y2="900"/>
+    <line x1="560" y1="0" x2="560" y2="900"/>
+    <line x1="860" y1="0" x2="860" y2="900"/>
+    <line x1="1160" y1="0" x2="1160" y2="900"/>
+    <line x1="1420" y1="0" x2="1420" y2="900"/>
   </g>
 
-  <!-- Distant Horizon Hills & City Silhouette -->
-  <path d="M0 575 Q260 515 540 548 T1120 532 T1600 560 L1600 660 L0 660 Z" fill="#0D1829" opacity="0.9"/>
-  <g fill="#122036" opacity="0.72">
-    <rect x="650" y="455" width="38" height="125"/>
-    <rect x="700" y="420" width="46" height="160"/>
-    <rect x="760" y="472" width="34" height="108"/>
-    <rect x="1420" y="445" width="44" height="135"/>
-    <rect x="1478" y="478" width="52" height="102"/>
-  </g>
+  <!-- Abstract Luxury Architectural Glass Facade Planes (Right Composition) -->
+  <g>
+    <polygon points="980,900 1240,120 1600,120 1600,900" fill="#111F36" fill-opacity="0.45"/>
+    <polygon points="1130,900 1350,210 1600,210 1600,900" fill="#152642" fill-opacity="0.48"/>
+    <polygon points="1290,900 1465,330 1600,330 1600,900" fill="#1B3052" fill-opacity="0.35"/>
 
-  <!-- Architectural Golden Ambient Light Wash Behind Villa -->
-  <ellipse cx="1140" cy="520" rx="340" ry="150" fill="#C8A253" opacity="0.16" filter="url(#softBlur)"/>
+    <!-- Fine Golden Architectural Edge Accents -->
+    <line x1="980" y1="900" x2="1240" y2="120" stroke="url(#goldHairline)" stroke-width="1.5"/>
+    <line x1="1130" y1="900" x2="1350" y2="210" stroke="url(#goldHairline)" stroke-width="1.5"/>
+    <line x1="1290" y1="900" x2="1465" y2="330" stroke="url(#goldHairline)" stroke-width="1.2"/>
 
-  <!-- Contemporary Two-Story Luxury Malaysian Tropical Villa (Right-Weighted for Hero Readability) -->
-  <g transform="translate(650, 265)">
-    <!-- Ground Floor Core Structure -->
-    <rect x="90" y="210" width="700" height="175" fill="#132035"/>
-    <rect x="115" y="226" width="390" height="159" fill="url(#warmWindow)"/>
-    <rect x="530" y="226" width="235" height="159" fill="url(#warmWindowSoft)"/>
+    <!-- Subtle Vertical Architectural Light Fins -->
+    <rect x="1238" y="120" width="2" height="580" fill="url(#pillarFade)"/>
+    <rect x="1348" y="210" width="2" height="520" fill="url(#pillarFade)"/>
+    <rect x="1463" y="330" width="2" height="440" fill="url(#pillarFade)"/>
 
-    <!-- Ground Floor Mullions & Columns -->
-    <g fill="#0E1828">
-      <rect x="205" y="226" width="7" height="159"/>
-      <rect x="305" y="226" width="7" height="159"/>
-      <rect x="405" y="226" width="7" height="159"/>
-      <rect x="505" y="210" width="28" height="175"/>
-      <rect x="645" y="226" width="8" height="159"/>
-      <rect x="765" y="210" width="25" height="175"/>
-    </g>
-
-    <!-- Warm Interior Lounge Silhouettes -->
-    <rect x="150" y="340" width="120" height="32" rx="4" fill="#2A1F14" opacity="0.45"/>
-    <rect x="330" y="330" width="145" height="42" rx="4" fill="#2A1F14" opacity="0.38"/>
-    <line x1="115" y1="228" x2="765" y2="228" stroke="#FFF2CC" stroke-opacity="0.7" stroke-width="2"/>
-
-    <!-- Mid Cantilevered Concrete Slab -->
-    <rect x="40" y="192" width="790" height="22" fill="url(#slabGrad)"/>
-    <rect x="40" y="212" width="790" height="3" fill="url(#goldLine)"/>
-
-    <!-- Upper Story Cantilevered Pavilion -->
-    <rect x="155" y="58" width="600" height="134" fill="#17263E"/>
-    <rect x="180" y="76" width="365" height="116" fill="url(#warmWindow)"/>
-    <rect x="568" y="76" width="160" height="116" fill="#20324E"/>
-
-    <!-- Vertical Timber Louvers (Tropical Malaysian Architectural Signature) -->
-    <g stroke="#C8A253" stroke-opacity="0.48" stroke-width="3">
-      <line x1="582" y1="76" x2="582" y2="192"/>
-      <line x1="598" y1="76" x2="598" y2="192"/>
-      <line x1="614" y1="76" x2="614" y2="192"/>
-      <line x1="630" y1="76" x2="630" y2="192"/>
-      <line x1="646" y1="76" x2="646" y2="192"/>
-      <line x1="662" y1="76" x2="662" y2="192"/>
-      <line x1="678" y1="76" x2="678" y2="192"/>
-      <line x1="694" y1="76" x2="694" y2="192"/>
-      <line x1="710" y1="76" x2="710" y2="192"/>
-    </g>
-
-    <!-- Upper Floor Glass Mullions & Balcony Rail -->
-    <g fill="#0E1828">
-      <rect x="296" y="76" width="6" height="116"/>
-      <rect x="420" y="76" width="6" height="116"/>
-      <rect x="545" y="58" width="23" height="134"/>
-    </g>
-    <rect x="40" y="158" width="115" height="34" fill="#94B5DE" fill-opacity="0.14" stroke="#E2C47B" stroke-opacity="0.45" stroke-width="1.2"/>
-
-    <!-- Floating Roof Overhang -->
-    <rect x="95" y="36" width="725" height="24" fill="url(#slabGrad)"/>
-    <rect x="95" y="59" width="725" height="2.5" fill="url(#goldLine)"/>
-
-    <!-- Slim Architectural Columns -->
-    <rect x="64" y="214" width="10" height="171" fill="#2A3C57"/>
-    <rect x="802" y="214" width="10" height="171" fill="#2A3C57"/>
-  </g>
-
-  <!-- Tropical Palm & Greenery Silhouettes -->
-  <g fill="#08101C">
-    <path d="M1480 650 Q1492 520 1518 420 L1528 424 Q1506 525 1498 650 Z"/>
-    <path d="M1522 422 Q1450 385 1405 426 Q1460 406 1522 428 Z"/>
-    <path d="M1522 422 Q1465 352 1418 360 Q1476 376 1522 425 Z"/>
-    <path d="M1522 422 Q1545 355 1598 370 Q1550 385 1522 425 Z"/>
-    <path d="M1522 422 Q1570 398 1605 442 Q1562 420 1522 428 Z"/>
-    <ellipse cx="705" cy="642" rx="68" ry="26"/>
-    <ellipse cx="1448" cy="645" rx="95" ry="32"/>
-  </g>
-
-  <!-- Foreground Terrace & Reflecting Infinity Pool -->
-  <rect x="0" y="650" width="1600" height="250" fill="url(#poolGrad)"/>
-  <line x1="0" y1="650" x2="1600" y2="650" stroke="#C8A253" stroke-opacity="0.38" stroke-width="1.5"/>
-
-  <!-- Warm Water Reflections -->
-  <g opacity="0.26" filter="url(#softBlur)">
-    <rect x="765" y="665" width="390" height="120" fill="#D7A74E"/>
-    <rect x="1180" y="665" width="235" height="95" fill="#C8A253"/>
-  </g>
-  <g stroke="#E2C47B" stroke-opacity="0.24" stroke-width="1.2">
-    <line x1="790" y1="690" x2="1120" y2="690"/>
-    <line x1="840" y1="720" x2="1080" y2="720"/>
-    <line x1="1200" y1="705" x2="1380" y2="705"/>
-    <line x1="900" y1="755" x2="1240" y2="755"/>
+    <!-- Geometric Architectural Horizon Rings -->
+    <circle cx="1285" cy="280" r="185" stroke="#C8A253" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="1285" cy="280" r="280" stroke="#C8A253" stroke-opacity="0.07" stroke-width="1"/>
   </g>
 </svg>

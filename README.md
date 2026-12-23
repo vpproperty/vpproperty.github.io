@@ -7,7 +7,7 @@ Laman web profil rasmi statis (HTML, CSS & JavaScript tulen) untuk **VPProperty 
 - `styles.css` — Gaya visual responsif (tema *Architectural Luxury*: Navy Obsidian, Ivory & Champagne Gold).
 - `script.js` — Kalkulator pinjaman Bank & LPPSA, tab kawasan liputan, animasi skrol, dan borang konsultasi 4 laluan.
 - `assets/favicon.svg` — Ikon tab pelayar rasmi monogram `VP`.
-- `assets/images/hero-property.svg` & `assets/images/about-property.svg` — Ilustrasi seni bina hartanah beresolusi tinggi (boleh diganti dengan gambar sebenar pada bila-bila masa).
+- `assets/images/hero-property.svg` — Latar seni bina abstrak mewah untuk bahagian Hero (boleh diganti dengan foto hartanah sebenar pada bila-bila masa).
 
 ## Maklumat Hubungan Dikonfigurasi
 - **WhatsApp Rasmi:** `+60107715714` (dikonfigurasi di `script.js` dan pautan terus di `index.html`).
